@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ORVA AI</title>
+<style>
+:root {
+  --bg:#0b1220;
+  --panel:#111c2d;
+  --panel2:#18253a;
+  --gold:#d6b46a;
+  --text:#f5f3ed;
+  --muted:#9ba9bd;
+  --border:#29364a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;
+  padding:25px 17px;
+  background:#0e1929;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.logo{
+  color:var(--gold);
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin:5px 10px 4px;
+}
+.tagline{
+  color:var(--muted);
+  font-size:11px;
+  margin:0 10px 35px;
+}
+.section-label{
+  color:#718096;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:24px 10px 10px;
+}
+.nav{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  margin:4px 0;
+  color:#c5cfdd;
+  background:transparent;
+  border:0;
+  border-radius:9px;
+  text-align:left;
+  font-size:14px;
+  cursor:pointer;
+}
+.nav:hover,.nav.active{
+  background:var(--panel2);
+  color:var(--gold);
+}
+.main{flex:1;min-width:0}
+.topbar{
+  height:70px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+}
+.status{color:#8e9eb2;font-size:12px}
+.profile{
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:12px;
+}
+.content{
+  max-width:1000px;
+  margin:auto;
+  padding:45px 30px 35px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+h1{
+  font-size:clamp(30px,5vw,48px);
+  margin:15px 0 10px;
+}
+.subtitle{color:var(--muted);line-height:1.7}
+.gold{color:var(--gold)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+  margin:35px 0;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  min-height:155px;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover{
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+.card .symbol{font-size:24px}
+.card h3{font-size:16px;margin:15px 0 8px}
+.card p{color:var(--muted);font-size:12px;line-height:1.6}
+.chat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  margin-top:35px;
+}
+.chat-head{
+  padding:17px 20px;
+  border-bottom:1px solid var(--border);
+}
+.chat-head strong{color:var(--gold)}
+.messages{
+  padding:20px;
+  min-height:130px;
+  max-height:300px;
+  overflow:auto;
+}
+.message{
+  padding:12px 15px;
+  border-radius:12px;
+  margin:10px 0;
+  max-width:85%;
+  line-height:1.6;
+  font-size:14px;
+  white-space:pre-wrap;
+}
+.bot{background:var(--panel2)}
+.user{
+  background:#24354c;
+  margin-left:auto;
+}
+.input-area{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  border-top:1px solid var(--border);
+}
+input{
+  flex:1;
+  min-width:0;
+  background:#0b1422;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:14px;
+  outline:none;
+}
+input:focus{border-color:var(--gold)}
+.send{
+  background:var(--gold);
+  color:#111827;
+  border:0;
+  border-radius:9px;
+  padding:0 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.footer{
+  text-align:center;
+  color:#68788e;
+  font-size:11px;
+  padding:25px;
+}
+.page{display:none}
+.page.active{display:block}
+.mobile-title{display:none}
+@media(max-width:700px){
+  .app{display:block;padding-bottom:70px}
+  .sidebar{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    width:100%;height:65px;
+    padding:5px;
+    border-right:0;
+    border-top:1px solid var(--border);
+    z-index:5;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    overflow-x:auto;
+  }
+  .logo,.tagline,.section-label{display:none}
+  .nav{
+    flex-direction:column;
+    justify-content:center;
+    gap:3px;
+    min-width:65px;
+    margin:0;
+    padding:7px 3px;
+    font-size:10px;
+  }
+  .topbar{height:58px;padding:0 17px}
+  .mobile-title{display:block;color:var(--gold);font-weight:bold;letter-spacing:2px}
+  .content{padding:35px 18px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:14px;min-height:140px}
+  .card h3{font-size:14px}
+  .card p{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">ORVA</div>
+  <div class="tagline">INTELLIGENCE REIMAGINED</div>
+
+  <div class="section-label">MAIN MENU</div>
+  <button class="nav active" data-page="home">⌂ Home</button>
+  <button class="nav" data-page="chat">✧ AI Assistant</button>
+  <button class="nav" data-page="agents">◈ Agents</button>
+  <button class="nav" data-page="studio">▧ Studio</button>
+  <button class="nav" data-page="business">▣ Business</button>
+  <button class="nav" data-page="cloud">☁ Cloud</button>
+
+  <div class="section-label">PERSONAL</div>
+  <button class="nav" data-page="workspace">▤ Workspace</button>
+  <button class="nav" data-page="settings">⚙ Settings</button>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="mobile-title">ORVA AI</div>
+    <div class="status">Your intelligent workspace</div>
+    <div class="profile">Personal workspace</div>
+  </header>
+
+  <div class="content">
+
+    <section class="page active" id="home">
+      <div class="eyebrow">WELCOME TO ORVA</div>
+      <h1>Think beyond.<br><span class="gold">Create more.</span></h1>
+      <p class="subtitle">
+        One intelligent platform to research, create, build,
+        manage and accomplish more.
+      </p>
+
+      <div class="cards">
+        <div class="card" onclick="showPage('chat')">
+          <div class="symbol">✧</div>
+          <h3>AI Assistant</h3>
+          <p>Ask questions, explore ideas and solve problems.</p>
+        </div>
+        <div class="card" onclick="showPage('agents')">
+          <div class="symbol">◈</div>
+          <h3>AI Agents</h3>
+          <p>Discover specialised intelligent agents.</p>
+        </div>
+        <div class="card" onclick="showPage('studio')">
+          <div class="symbol">▧</div>
+          <h3>ORVA Studio</h3>
+          <p>Build applications, websites and creative projects.</p>
+        </div>
+        <div class="card" onclick="showPage('business')">
+          <div class="symbol">▣</div>
+          <h3>Business</h3>
+          <p>Organise operations and improve productivity.</p>
+        </div>
+        <div class="card" onclick="showPage('cloud')">
+          <div class="symbol">☁</div>
+          <h3>ORVA Cloud</h3>
+          <p>Developer services and integrations.</p>
+        </div>
+        <div class="card" onclick="showPage('workspace')">
+          <div class="symbol">▤</div>
+          <h3>Workspace</h3>
+          <p>Your projects, files and activities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="chat">
+      <div class="eyebrow">ORVA INTELLIGENCE</div>
+      <h1>AI <span class="gold">Assistant</span></h1>
+      <p class="subtitle">Your central intelligent assistant.</p>
+      <div class="chat">
+        <div class="chat-head"><strong>✧ ORVA</strong> · Assistant</div>
+        <div class="messages" id="messages">
+          <div class="message bot">
+            Hello! I'm ORVA. What would you like to explore or accomplish today?
+          </div>
+        </div>
+        <form class="input-area" id="chatForm">
+          <input id="userInput" placeholder="Message ORVA..." autocomplete="off">
+          <button class="send" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="agents">
+      <div class="eyebrow">INTELLIGENT WORKERS</div>
+      <h1>ORVA <span class="gold">Agents</span></h1>
+      <p class="subtitle">A future marketplace of specialised AI agents.</p>
+      <div class="cards">
+        <div class="card"><div class="symbol">⌕</div><h3>Research Agent</h3><p>Research and information analysis.</p></div>
+        <div class="card"><div class="symbol">⌘</div><h3>Coding Agent</h3><p>Code creation and debugging.</p></div>
+        <div class="card"><div class="symbol">▣</div><h3>Business Agent</h3><p>Business planning and assistance.</p></div>
+        <div class="card"><div class="symbol">✦</div><h3>Creative Agent</h3><p>Creative ideas and content.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="studio">
+      <div class="eyebrow">CREATE AND BUILD</div>
+      <h1>ORVA <span class="gold">Studio</span></h1>
+      <p class="subtitle">Your future AI-powered creation environment.</p>
+      <div class="cards">
+        <div class="card"><h3>App Builder</h3><p>Create software and applications.</p></div>
+        <div class="card"><h3>Website Builder</h3><p>Design and develop websites.</p></div>
+        <div class="card"><h3>Code Studio</h3><p>Write, inspect and improve code.</p></div>
+        <div class="card"><h3>Creative Studio</h3><p>Develop creative projects.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="business">
+      <div class="eyebrow">WORK SMARTER</div>
+      <h1>ORVA <span class="gold">Business</span></h1>
+      <p class="subtitle">Intelligent business assistance and workflow management.</p>
+      <div class="cards">
+        <div class="card"><h3>Business Planner</h3><p>Plan and organise business activities.</p></div>
+        <div class="card"><h3>Analytics</h3><p>Understand business information.</p></div>
+        <div class="card"><h3>Automation</h3><p>Coordinate approved workflows.</p></div>
+        <div class="card"><h3>Reports</h3><p>Prepare business reports.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="cloud">
+      <div class="eyebrow">DEVELOPER ECOSYSTEM</div>
+      <h1>ORVA <span class="gold">Cloud</span></h1>
+      <p class="subtitle">Infrastructure and services for developers.</p>
+      <div class="cards">
+        <div class="card"><h3>Developer API</h3><p>Connect applications to ORVA services.</p></div>
+        <div class="card"><h3>Integrations</h3><p>Connect supported services.</p></div>
+        <div class="card"><h3>Infrastructure</h3><p>Cloud-based computing services.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="workspace">
+      <div class="eyebrow">YOUR PROJECTS</div>
+      <h1>My <span class="gold">Workspace</span></h1>
+      <p class="subtitle">Your central place for projects, files and collaboration.</p>
+      <div class="card"><h3>Welcome to your workspace</h3><p>Project management and saved work will be added in a future version.</p></div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="eyebrow">PREFERENCES</div>
+      <h1>ORVA <span class="gold">Settings</span></h1>
+      <p class="subtitle">Account, security and application preferences.</p>
+      <div class="card"><h3>Application settings</h3><p>Account management and security features will be developed later.</p></div>
+    </section>
+
+  </div>
+  <footer class="footer">ORVA AI · A platform by ORVA Group</footer>
+</main>
+</div>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  const nav=document.querySelector('[data-page="'+page+'"]');
+  if(nav)nav.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.nav').forEach(button=>{
+  button.addEventListener('click',()=>{
+    showPage(button.dataset.page);
+  });
+});
+
+const form=document.getElementById('chatForm');
+const input=document.getElementById('userInput');
+const messages=document.getElementById('messages');
+
+form.addEventListener('submit',function(event){
+  event.preventDefault();
+  const text=input.value.trim();
+  if(!text)return;
+
+  const user=document.createElement('div');
+  user.className='message user';
+  user.textContent=text;
+  messages.appendChild(user);
+
+  const reply=document.createElement('div');
+  reply.className='message bot';
+  reply.textContent="This is the ORVA interface demo. Real AI intelligence will be connected in our next development stage.";
+  messages.appendChild(reply);
+
+  input.value='';
+  messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body>
+</html>
